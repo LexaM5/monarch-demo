@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROJECT: MONARCH v3.1 — Теневой Ассасин (Звук + Профиль)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 18% 8%, rgba(0, 229, 255, 0.14), transparent 36%),
+        radial-gradient(circle at 82% 88%, rgba(168, 85, 247, 0.14), transparent 40%),
+        #03060f;
+      color: #e2e8f0;
+      min-height: 100vh;
+      padding: 18px 14px 36px;
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .wrap { max-width: 1140px; margin: 0 auto; }
+    .top-bar {
+      border-bottom: 1px solid rgba(0, 229, 255, 0.25);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      font-size: 11px;
+      font-weight: 800;
+      border-radius: 6px;
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: #67e8f9;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    @media (min-width: 920px) {
+      .layout { grid-template-columns: 405px 1fr; }
+    }
+    @media (max-width: 919px) {
+      body { padding: 12px 10px 30px; }
+      .phone-col { order: -1; }
+      .iphone {
+        width: min(392px, 100%);
+        height: min(790px, 86vh);
+        min-height: 640px;
+      }
+    }
+    .ctrl-card {
+      background: rgba(8, 18, 38, 0.92);
+      border: 1px solid rgba(0, 229, 255, 0.24);
+      border-radius: 15px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .ctrl-title {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      margin-bottom: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .mode-btn {
+      width: 100%;
+      text-align: left;
+      background: #040916;
+      color: #f1f5f9;
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.15s ease;
+    }
+    .mode-btn.active {
+      border-color: #00e5ff;
+      background: rgba(0, 229, 255, 0.1);
+      box-shadow: 0 0 14px rgba(0, 229, 255, 0.22);
+    }
+    .sub { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+    .small-btn-row { display: flex; gap: 6px; margin-top: 7px; flex-wrap: wrap; }
+    .small-btn {
+      flex: 1;
+      min-width: 68px;
+      padding: 7px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #040916;
+      color: #cbd5e1;
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .small-btn.active-pill {
+      background: rgba(0, 229, 255, 0.2);
+      border-color: #00e5ff;
+      color: #ffffff;
+    }
+    .danger-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(255, 23, 68, 0.16);
+      border: 1px solid rgba(255, 23, 68, 0.72);
+      color: #fda4af;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .phone-col { display: flex; justify-content: center; }
+    .iphone {
+      width: 392px;
+      height: 814px;
+      border-radius: 54px;
+      padding: 11px;
+      background: linear-gradient(180deg, #52525b, #27272a, #18181b);
+      box-shadow:
+        0 28px 70px rgba(0, 0, 0, 0.8),
+        0 0 48px rgba(0, 229, 255, 0.18);
+    }
+    .screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 44px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: radial-gradient(circle at 50% 0%, #0b2042 0%, #050811 55%, #02050c 100%);
+    }
+    .screen.penalty-bg {
+      background: radial-gradient(circle at 50% 0%, #440715 0%, #140307 58%, #090103 100%);
+    }
+    .statusbar {
+      padding: 12px 16px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      z-index: 15;
+    }
+    .island {
+      background: #000;
+      border: 1px solid rgba(0, 229, 255, 0.55);
+      border-radius: 999px;
+      padding: 4px 11px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.25);
+    }
+    .pulse-dot {
+      display: inline-block;
+      animation: heartbeat 1s infinite;
+    }
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      35% { transform: scale(1.28); }
+    }
+    .mini-icon-btn {
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      color: #67e8f9;
+      padding: 3px 7px;
+      border-radius: 7px;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 13px 16px;
+    }
+    .content::-webkit-scrollbar { display: none; }
+    .holo-box {
+      background: linear-gradient(165deg, rgba(8, 22, 46, 0.94), rgba(4, 10, 24, 0.98));
+      border: 1.5px solid #00e5ff;
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.18);
+      border-radius: 15px;
+      padding: 13px;
+      margin-bottom: 10px;
+    }
+    .holo-box.red {
+      background: linear-gradient(165deg, rgba(46, 6, 15, 0.95), rgba(20, 3, 7, 0.98));
+      border-color: #ff1744;
+      box-shadow: 0 0 22px rgba(255, 23, 68, 0.34);
+    }
+    .glass-card {
+      background: rgba(9, 20, 42, 0.84);
+      border: 1px solid rgba(0, 229, 255, 0.26);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .gold-pill {
+      background: rgba(245, 158, 11, 0.2);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fcd34d;
+      padding: 3px 8px;
+      border-radius: 7px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .arch-badge {
+      display: inline-block;
+      margin-top: 7px;
+      background: rgba(0, 229, 255, 0.14);
+      border: 1px solid rgba(0, 229, 255, 0.45);
+      border-radius: 7px;
+      padding: 3px 8px;
+      color: #67e8f9;
+      font-size: 10px;
+      font-weight: 900;
+    }
+    .xp-track {
+      width: 100%;
+      height: 8px;
+      background: #020617;
+      border-radius: 999px;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .xp-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #00e5ff, #a855f7);
+      transition: width 0.25s ease;
+    }
+    .tel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .tel-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .tel-cell {
+      background: rgba(2, 6, 23, 0.74);
+      border: 1px solid rgba(0, 229, 255, 0.18);
+      border-radius: 10px;
+      padding: 8px 5px;
+      text-align: center;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(2, 6, 23, 0.7);
+      border: 1px solid rgba(0, 229, 255, 0.16);
+      border-radius: 10px;
+      padding: 7px 10px;
+      margin-top: 6px;
+    }
+    .plus-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(0, 229, 255, 0.22);
+      border: 1px solid #00e5ff;
+      color: #00e5ff;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .seg-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+      background: #020617;
+      padding: 4px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 229, 255, 0.25);
+      margin-top: 8px;
+    }
+    .seg-btn {
+      padding: 7px 4px;
+      font-size: 11px;
+      font-weight: 800;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #94a3b8;
+      cursor: pointer;
+    }
+    .seg-btn.active { background: #00e5ff; color: #020617; }
+    .action-btn {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #00e5ff;
+      background: rgba(0, 229, 255, 0.18);
+      color: #67e8f9;
+      font-weight: 900;
+      font-size: 11px;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+    .action-btn.solid { background: #00e5ff; color: #020617; }
+    .action-btn.crimson {
+      border-color: #ff1744;
+      background: rgba(255, 23, 68, 0.24);
+      color: #fecdd3;
+    }
+    .action-btn.purple {
+      border-color: #c084fc;
+      background: rgba(168, 85, 247, 0.22);
+      color: #f3e8ff;
+    }
+    /* 5 нижних окон */
+    .bottom-nav {
+      background: #03060f;
+      border-top: 1px solid rgba(0, 229, 255, 0.28);
+      padding: 8px 7px 18px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 4px;
+    }
+    .bottom-nav.penalty {
+      background: #160408;
+      border-top-color: rgba(255, 23, 68, 0.55);
+    }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      color: #94a3b8;
+      padding: 8px 2px;
+      border-radius: 9px;
+      font-size: 9.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .nav-btn.active-cyan {
+      color: #00e5ff;
+      border-color: #00e5ff;
+      background: rgba(0, 229, 255, 0.15);
+    }
+    .nav-btn.active-red {
+      color: #ff5277;
+      border-color: #ff1744;
+      background: rgba(255, 23, 68, 0.22);
+    }
+    .toast {
+      display: none;
+      position: absolute;
+      top: 52px;
+      left: 14px;
+      right: 14px;
+      z-index: 40;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 11px;
+      background: rgba(8, 51, 68, 0.96);
+      border: 1px solid #00e5ff;
+      color: #cffafe;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65);
+    }
+    .toast.err {
+      background: rgba(76, 5, 25, 0.97);
+      border-color: #ff1744;
+      color: #fecdd3;
+    }
+    .modal-backdrop {
+      display: none;
+      position: absolute;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.86);
+      z-index: 50;
+      padding: 16px;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%;
+      background: #08142a;
+      border: 1.5px solid #00e5ff;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 0 30px rgba(0, 229, 255, 0.28);
+    }
+    .stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #020617;
+      border: 1px solid rgba(0, 229, 255, 0.3);
+      border-radius: 8px;
+      padding: 3px 6px;
+    }
+    .step-btn {
+      background: rgba(0, 229, 255, 0.16);
+      border: none;
+      color: #67e8f9;
+      border-radius: 5px;
+      padding: 2px 7px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    textarea.notes-input {
+      width: 100%;
+      min-height: 104px;
+      background: #020617;
+      color: #e2e8f0;
+      border: 1px solid rgba(0, 229, 255, 0.35);
+      border-radius: 10px;
+      padding: 9px;
+      font-size: 11px;
+      margin-top: 8px;
+      resize: vertical;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top-bar">
+      <div>
+        <span class="badge mono">PROJECT: MONARCH • v3.1 (5 ОКОН + ЗВУК + ПРОФИЛЬ)</span>
+        <h1 style="font-size: 20px; margin-top: 6px;">Система «ТЕНЕВОЙ АССАСИН» (Solo Leveling Concept)</h1>
+      </div>
+      <div style="font-size: 12px; color: #94a3b8;">
+        iPhone 15 Pro Max • Garmin Instinct 3 + HRM 600 • Supabase Cloud + AI Gemini
+      </div>
+    </div>
+
+    <div class="layout">
+      <!-- ЛЕВАЯ ПАНЕЛЬ СИМУЛЯТОРА -->
+      <div>
+        <div class="ctrl-card">
+          <div class="ctrl-title mono">
+            <span>1. Утренний скан (Garmin Instinct 3)</span>
+            <span style="color:#34d399;">● LIVE</span>
+          </div>
+          <button class="mode-btn active" id="m-green" onclick="setDayZone('green_zone')">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;">🟢 Зелёная зона (Тяжёлая база 2.0–2.5x BW)</div>
+              <div class="sub">Сон 8ч 25м (87) • ВСР 82 мс • До игры 48 ч</div>
+            </div>
+            <span class="badge mono">READY</span>
+          </button>
+          <button class="mode-btn" id="m-game" onclick="setDayZone('game_day')">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;">🟡 День Игры (Активация ЦНС 65%)</div>
+              <div class="sub">Бережём ноги • Снижение веса в приседе до 65%</div>
+            </div>
+            <span class="badge mono" style="color:#fbbf24;border-color:#fbbf24;">GAME</span>
+          </button>
+          <button class="mode-btn" id="m-red" onclick="setDayZone('red_zone')">
+            <div>
+              <div style="font-size:12.5px;font-weight:700;">🔵 Красная зона (IMMUNE_LOCK защита)</div>
+              <div class="sub">RHR +6 BPM / ВСР Low • Отключает Штраф 23:59</div>
+            </div>
+            <span class="badge mono" style="color:#38bdf8;border-color:#38bdf8;">LOCK</span>
+          </button>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-title mono">
+            <span>2. Нагрудный датчик Garmin HRM 600</span>
+            <span id="bpmTxt" style="color:#00e5ff;font-weight:900;">72 BPM</span>
+          </div>
+          <input id="bpmRange" type="range" min="55" max="202" value="72" style="width:100%;" oninput="setBpm(this.value)" />
+          <div class="small-btn-row">
+            <button class="small-btn mono" onclick="setBpm(64)">Покой 64</button>
+            <button class="small-btn mono" onclick="setBpm(112)">Отдых 112</button>
+            <button class="small-btn mono" onclick="setBpm(154)">Зал 154</button>
+            <button class="small-btn mono" onclick="setBpm(188)">Смена 188</button>
+          </div>
+          <div class="small-btn-row" style="margin-top:8px;">
+            <button class="small-btn mono active-pill" id="skinBtn" onclick="toggleSkinContact()">
+              ✅ Контакт с кожей: ЕСТЬ
+            </button>
+          </div>
+        </div>
+
+        <div class="ctrl-card">
+          <div class="ctrl-title mono">
+            <span>3. Звук Системы, Озвучка и Штраф</span>
+          </div>
+          <div class="small-btn-row" style="margin-top:0;margin-bottom:8px;">
+            <button class="small-btn mono active-pill" id="sfxBtn" onclick="toggleSfx()">🔊 SFX: ВКЛ</button>
+            <button class="small-btn mono active-pill" id="voiceBtn" onclick="toggleVoice()">🗣️ Голос: ВКЛ</button>
+            <button class="small-btn mono" onclick="testVoice()">▶ Тест голоса</button>
+          </div>
+          <button class="small-btn mono" style="width:100%;margin-bottom:8px;padding:8px;" id="cloudCtrlBtn" onclick="toggleCloud()">
+            ☁️ Облако Supabase: Подключено (aleksey@monarch.hockey)
+          </button>
+          <button class="danger-btn mono" id="penBtn" onclick="togglePenalty()">
+            ⚠️ Симулировать пропуск дедлайна 23:59 (ШТРАФ)
+          </button>
+        </div>
+      </div>
+
+      <!-- ПРАВАЯ ЧАСТЬ: МОКАП iPHONE 15 PRO MAX -->
+      <div class="phone-col">
+        <div class="iphone">
+          <div class="screen" id="phoneScreen">
+            <div class="statusbar mono">
+              <span>23:42</span>
+              <div class="island" id="dynamicIsland">
+                <span class="pulse-dot" style="color:#ff1744;">♥</span>
+                <strong id="topBpm" style="color:#67e8f9;">72</strong>
+                <span style="color:#94a3b8;font-size:9px;">HRM 600</span>
+              </div>
+              <div style="display:flex;gap:4px;">
+                <button class="mini-icon-btn mono" id="topSoundBtn" onclick="toggleSfx()">🔊</button>
+                <button class="mini-icon-btn mono" id="topCloudBtn" onclick="openAuthModal()">☁️</button>
+              </div>
+            </div>
+
+            <div id="toastBox" class="toast mono"></div>
+
+            <!-- Предзаполненный HTML-экран, чтобы даже без JS (в QuickLook Telegram) был виден интерфейс -->
+            <div class="content" id="viewRoot">
+              <div class="holo-box">
+                <div class="row-between">
+                  <span class="mono" style="font-size:10px;color:#00e5ff;font-weight:900;">[ОКНО СТАТУСА ИГРОКА]</span>
+                  <span class="gold-pill mono">1350 G</span>
+                </div>
+                <div class="arch-badge mono">ХОККЕЙ • LW • ТЕНЕВОЙ АССАСИН</div>
+                <div class="row-between" style="margin-top:8px;">
+                  <div>
+                    <div style="font-size:18px;font-weight:900;color:#fff;">АЛЕКСЕЙ</div>
+                    <div style="font-size:11px;color:#94a3b8;">16 лет • 176 см / 68 кг</div>
+                    <div style="font-size:11px;color:#fcd34d;margin-top:2px;">🔥 Серия: 12 дн. • S-Rank Цель</div>
+                  </div>
+                  <div style="text-align:right;">
+                    <div class="mono" style="font-size:22px;font-weight:900;color:#00e5ff;">LV.18</div>
+                    <span class="badge mono" style="font-size:9px;">D-RANK • 65.2</span>
+                  </div>
+                </div>
+                <div style="margin-top:10px;">
+                  <div class="row-between mono" style="font-size:10px;color:#cbd5e1;">
+                    <span>ОПЫТ УРОВНЯ</span><span>2450 / 3000 XP</span>
+                  </div>
+                  <div class="xp-track"><div class="xp-fill" style="width:82%;"></div></div>
+                </div>
+              </div>
+              <div class="glass-card">
+                <div class="row-between">
+                  <span class="mono" style="font-size:10px;color:#00e5ff;font-weight:800;">УТРЕННИЙ СКАН (INSTINCT 3)</span>
+                  <span class="mono" style="font-size:10px;color:#34d399;font-weight:800;">🟢 ЗЕЛЁНАЯ ЗОНА</span>
+                </div>
+                <div class="tel-grid">
+                  <div class="tel-cell"><div style="font-size:9px;color:#94a3b8;">RHR покой</div><div class="mono" style="font-size:12px;font-weight:900;">52 BPM</div></div>
+                  <div class="tel-cell"><div style="font-size:9px;color:#94a3b8;">ВСР SDNN</div><div class="mono" style="font-size:12px;font-weight:900;color:#00e5ff;">82 мс</div></div>
+                  <div class="tel-cell"><div style="font-size:9px;color:#94a3b8;">Sleep / BB</div><div class="mono" style="font-size:12px;font-weight:900;color:#c084fc;">87 / 91%</div></div>
+                </div>
+              </div>
+              <div class="glass-card">
+                <div class="row-between"><span class="mono" style="font-size:10px;color:#00e5ff;font-weight:800;">ХАРАКТЕРИСТИКИ</span><span class="mono" style="font-size:10px;color:#fcd34d;font-weight:800;">Очки: +3</span></div>
+                <div class="stat-row"><div><b class="mono" style="color:#00e5ff;font-size:11px;">EXP</b> <span style="font-size:11px;">Взрыв первых шагов (30%)</span></div><b class="mono">68</b></div>
+                <div class="stat-row"><div><b class="mono" style="color:#00e5ff;font-size:11px;">STR</b> <span style="font-size:11px;">Макс. сила + Бросок (25%)</span></div><b class="mono">62</b></div>
+                <div class="stat-row"><div><b class="mono" style="color:#00e5ff;font-size:11px;">AGI</b> <span style="font-size:11px;">Руки и манёвр (20%)</span></div><b class="mono">65</b></div>
+                <div class="stat-row"><div><b class="mono" style="color:#00e5ff;font-size:11px;">VIT</b> <span style="font-size:11px;">Восстановление в смене (15%)</span></div><b class="mono">59</b></div>
+                <div class="stat-row"><div><b class="mono" style="color:#00e5ff;font-size:11px;">DIS</b> <span style="font-size:11px;">Холодный разум / Воля (10%)</span></div><b class="mono">74</b></div>
+              </div>
+            </div>
+
+            <div class="modal-backdrop" id="modalBackdrop">
+              <div class="modal-box" id="modalBox"></div>
+            </div>
+
+            <!-- 5 НИЖНИХ ОКОН: СТАТУС • ЗАЛ • ПОРТАЛ • ПРОФИЛЬ • ШТРАФ -->
+            <div class="bottom-nav mono" id="bottomNav">
+              <button class="nav-btn active-cyan" id="t-status" onclick="goTab('status')">СТАТУС</button>
+              <button class="nav-btn" id="t-diary" onclick="goTab('diary')">ЗАЛ</button>
+              <button class="nav-btn" id="t-portal" onclick="goTab('portal')">⚡ ПОРТАЛ</button>
+              <button class="nav-btn" id="t-profile" onclick="goTab('profile')">ПРОФИЛЬ</button>
+              <button class="nav-btn" id="t-penalty" onclick="goTab('penalty')">ШТРАФ</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. СИНТЕЗАТОР ЭФФЕКТОВ (WEB AUDIO) + ГОЛОСОВАЯ ОЗВУЧКА СИСТЕМЫ
+       ========================================================================= */
+    const SoundFX = {
+      ctx: null,
+      enabled: true,
+      init() {
+        if (!this.ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) this.ctx = new AudioCtx();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') {
+          this.ctx.resume();
+        }
+      },
+      click() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(1150, t);
+        osc.frequency.exponentialRampToValueAtTime(420, t + 0.045);
+        gain.gain.setValueAtTime(0.08, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+        osc.connect(gain); gain.connect(this.ctx.destination);
+        osc.start(t); osc.stop(t + 0.05);
+      },
+      statCharge() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc1.type = 'sawtooth'; osc2.type = 'sine';
+        osc1.frequency.setValueAtTime(380, t);
+        osc1.frequency.exponentialRampToValueAtTime(840, t + 0.16);
+        osc2.frequency.setValueAtTime(760, t + 0.03);
+        osc2.frequency.exponentialRampToValueAtTime(1240, t + 0.22);
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(2400, t);
+        gain.gain.setValueAtTime(0.09, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+        osc1.connect(filter); osc2.connect(filter);
+        filter.connect(gain); gain.connect(this.ctx.destination);
+        osc1.start(t); osc2.start(t + 0.03);
+        osc1.stop(t + 0.24); osc2.stop(t + 0.25);
+      },
+      questSuccess() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        [587.33, 880, 1174.66].forEach((freq, idx) => {
+          const t = this.ctx.currentTime + idx * 0.065;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.09, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.start(t); osc.stop(t + 0.29);
+        });
+      },
+      levelUp() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const now = this.ctx.currentTime;
+        [261.63, 329.63, 392.00, 493.88, 587.33, 783.99, 1046.50].forEach((freq, i) => {
+          const start = now + i * 0.055;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = i < 2 ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(freq, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.08, start + 0.05);
+          gain.gain.exponentialRampToValueAtTime(0.0008, start + 1.15);
+          osc.connect(gain); gain.connect(this.ctx.destination);
+          osc.start(start); osc.stop(start + 1.2);
+        });
+      },
+      error() {
+        if (!this.enabled) return;
+        this.init();
+        if (!this.ctx) return;
+        const t = this.ctx.currentTime;
+        const osc = this.ctx.createOscillator();
+        const gain = this.ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(155, t);
+        osc.frequency.setValueAtTime(118, t + 0.09);
+        gain.gain.setValueAtTime(0.1, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.26);
+        osc.connect(gain); gain.connect(this.ctx.destination);
+        osc.start(t); osc.stop(t + 0.27);
+      },
+    };
+
+    const VoiceSystem = {
+      enabled: true,
+      speak(text) {
+        if (!this.enabled || typeof window === 'undefined' || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'ru-RU';
+          utter.rate = 1.03;
+          utter.pitch = 0.92;
+          const voices = window.speechSynthesis.getVoices() || [];
+          const ruVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('ru'));
+          if (ruVoice) utter.voice = ruVoice;
+          window.speechSynthesis.speak(utter);
+        } catch {
+          // Игнорируем ограничения iframe/браузера
+        }
+      },
+    };
+
+    function toggleSfx() {
+      SoundFX.enabled = !SoundFX.enabled;
+      if (SoundFX.enabled) SoundFX.click();
+      document.getElementById('sfxBtn').textContent = SoundFX.enabled ? '🔊 SFX: ВКЛ' : '🔇 SFX: ВЫКЛ';
+      document.getElementById('sfxBtn').classList.toggle('active-pill', SoundFX.enabled);
+      document.getElementById('topSoundBtn').textContent = SoundFX.enabled ? '🔊' : '🔇';
+    }
+
+    function toggleVoice() {
+      VoiceSystem.enabled = !VoiceSystem.enabled;
+      document.getElementById('voiceBtn').textContent = VoiceSystem.enabled ? '🗣️ Голос: ВКЛ' : '🔇 Голос: ВЫКЛ';
+      document.getElementById('voiceBtn').classList.toggle('active-pill', VoiceSystem.enabled);
+      if (VoiceSystem.enabled) {
+        SoundFX.click();
+        VoiceSystem.speak('Голосовая система Монарх активирована.');
+      }
+    }
+
+    function testVoice() {
+      SoundFX.questSuccess();
+      VoiceSystem.speak('Система Монарх активна. Архетип Теневой Ассасин. Пульс стабильный, готов к взрывной работе.');
+      showToast('🔊 Звук и русская озвучка Системы запущены!', false);
+    }
+
+    /* =========================================================================
+       2. СОСТОЯНИЕ ПРИЛОЖЕНИЯ (v3.1)
+       ========================================================================= */
+    const STATE = {
+      tab: 'status',
+      diaryTab: 'gym',
+      profileSubTab: 'dossier',
+      selectedDayIdx: 0,
+      dayZone: 'green_zone',
+      immuneLock: false,
+      bpm: 72,
+      skinContact: true,
+      cloudConnected: true,
+      penalty: false,
+
+      // Профиль игрока (используется и в Зале для расчёта x BW)
+      ageYears: 16,
+      heightCm: 176,
+      bodyWeightKg: 68,
+      hrMax: 202,
+      handedness: 'left',
+      meals: [
+        {
+          id: 'm1',
+          time: '08:15',
+          title: 'Овсянка 100г + 3 яйца + банан 120г',
+          grams: 410,
+          kcal: 690,
+          protein: 32,
+          carbs: 86,
+          fat: 22,
+          aiTag: 'AI-скан: 96% точности',
+        },
+        {
+          id: 'm2',
+          time: '13:30',
+          title: 'Куриная грудка 200г + рис 220г + овощи 150г',
+          grams: 570,
+          kcal: 740,
+          protein: 52,
+          carbs: 94,
+          fat: 14,
+          aiTag: 'AI-скан: идеальный баланс',
+        },
+      ],
+      strengthRecords: [
+        { id: 'pr_squat', title: 'Приседания со штангой (5RM)', value: 137.5, unit: 'кг', step: 2.5, bw: true },
+        { id: 'pr_trap', title: 'Тяга трэп-грифа (5RM)', value: 155, unit: 'кг', step: 2.5, bw: true },
+        { id: 'pr_pullup', title: 'Подтягивания с доп. весом (5RM)', value: 25, unit: 'кг', step: 2.5, bw: false },
+        { id: 'pr_bench', title: 'Жим гантелей на наклонной (6RM)', value: 30, unit: 'кг', step: 2, bw: false },
+        { id: 'pr_cmj', title: 'Вертикальный прыжок (CMJ)', value: 54.5, unit: 'см', step: 0.5, bw: false },
+        { id: 'pr_sprint', title: 'Спринт с места 30 метров', value: 4.08, unit: 'сек', step: -0.02, bw: false },
+        { id: 'pr_shot', title: 'Скорость кистевого броска', value: 118, unit: 'км/ч', step: 2, bw: false },
+      ],
+
+      level: 18,
+      xp: 2450,
+      xpToNext: 3000,
+      gold: 1350,
+      streak: 12,
+      freePts: 3,
+      stats: { EXP: 68, STR: 62, AGI: 65, VIT: 59, DIS: 74 },
+      weights: { EXP: 0.30, STR: 0.25, AGI: 0.20, VIT: 0.15, DIS: 0.10 },
+      quests: [
+        { id: 'q1', title: 'Тяжёлая база ног (Присед + Тумба)', sub: 'Контроль техники + HRM ≥ 125', minBpm: 125, xp: 180, done: false },
+        { id: 'q2', title: 'Красный портал (Интервалы смены)', sub: 'Серия в зоне ≥85% HRmax', minBpm: 165, xp: 220, done: false },
+        { id: 'q3', title: 'Бросковая зона: 100+ бросков', sub: 'Кистевой, с хода, с неудобной, One-timer', minBpm: 0, xp: 140, done: false },
+        { id: 'q4', title: 'Отбой до 22:45 (Sleep Score ≥80)', sub: 'Режим восстановления ЦНС', minBpm: 0, xp: 100, done: true },
+      ],
+      days: [
+        {
+          label: 'День А',
+          name: 'Нижний взрыв и тяжёлая база (2.0–2.5x BW)',
+          exercises: [
+            { id: 'ex1', name: 'Приседания со штангой (или трэп-гриф)', loadType: 'heavy_strength', lower: true, sets: 4, reps: 5, weightKg: 137.5, aiScore: 91, aiNote: 'AI: чисто 91/100 → прогрессия +2.5 кг' },
+            { id: 'ex2', name: 'Запрыгивания на тумбу (взрыв)', loadType: 'explosive', lower: true, sets: 4, reps: 6, weightKg: 0, aiScore: null, aiNote: null },
+          ],
+        },
+        {
+          label: 'День Б',
+          name: 'Верх тела, кисти и ротация броска',
+          exercises: [
+            { id: 'ex3', name: 'Подтягивания с доп. весом', loadType: 'heavy_strength', lower: false, sets: 4, reps: 5, weightKg: 25, aiScore: null, aiNote: null },
+            { id: 'ex4', name: 'Ротационные броски медбола в стену', loadType: 'explosive', lower: false, sets: 3, reps: 10, weightKg: 6, aiScore: null, aiNote: null },
+          ],
+        },
+      ],
+      restTimer: { active: false, ready: false },
+      shooting: { wristStatic: 25, wristStride: 20, backhand: 10, oneTimer: 15 },
+      portal: {
+        preset: '45/90',
+        duelShadow: true,
+        running: false,
+        timerHandle: null,
+        phase: 'work',
+        secLeft: 45,
+        shiftsDone: 4,
+        targetShifts: 6,
+        peakBpm: 189,
+        hrr60: 39,
+        shadowPeak: 186,
+        shadowHrr60: 36,
+        samples: [132, 146, 161, 174, 183, 188, 189, 178, 164, 150],
+      },
+      notesDraft: 'День В — Взрыв и Кор\nПрисед с трэп-грифом 4x5\nВыпрыгивания с гантелями 4x6\nТяга горизонтального блока 3x10',
+      shortcutToken: 'c7a89f12-monarch-lw',
+    };
+
+    function scorePct() {
+      return (
+        STATE.stats.EXP * STATE.weights.EXP +
+        STATE.stats.STR * STATE.weights.STR +
+        STATE.stats.AGI * STATE.weights.AGI +
+        STATE.stats.VIT * STATE.weights.VIT +
+        STATE.stats.DIS * STATE.weights.DIS
+      ).toFixed(1);
+    }
+
+    function showToast(msg, isErr) {
+      const box = document.getElementById('toastBox');
+      box.textContent = msg;
+      box.className = 'toast mono' + (isErr ? ' err' : '');
+      box.style.display = 'block';
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => { box.style.display = 'none'; }, 3400);
+    }
+
+    function awardXp(xpGain, goldGain) {
+      STATE.xp += xpGain;
+      STATE.gold += (goldGain || 0);
+      let leveled = false;
+      while (STATE.xp >= STATE.xpToNext) {
+        STATE.xp -= STATE.xpToNext;
+        STATE.level += 1;
+        STATE.freePts += 3;
+        STATE.gold += 250;
+        STATE.xpToNext = Math.round(STATE.xpToNext * 1.15);
+        leveled = true;
+      }
+      if (leveled) {
+        SoundFX.levelUp();
+        VoiceSystem.speak('Поздравляю! Новый уровень ' + STATE.level + '. Начислено 3 очка характеристик.');
+        showToast('⚡ LEVEL UP! Новый уровень LV.' + STATE.level + ' (+3 очка статов)!', false);
+      }
+    }
+
+    function setDayZone(zone) {
+      SoundFX.click();
+      STATE.dayZone = zone;
+      STATE.immuneLock = zone === 'red_zone';
+      if (zone === 'red_zone' && STATE.penalty) {
+        STATE.penalty = false;
+      }
+      document.getElementById('m-green').classList.toggle('active', zone === 'green_zone');
+      document.getElementById('m-game').classList.toggle('active', zone === 'game_day');
+      document.getElementById('m-red').classList.toggle('active', zone === 'red_zone');
+      if (zone === 'red_zone') {
+        VoiceSystem.speak('Внимание. Обнаружено переутомление. Активирован защитный режим Иммун Лок.');
+      } else if (zone === 'game_day') {
+        VoiceSystem.speak('Режим День Игры. Снижаем вес на ноги для свежести на льду.');
+      }
+      render();
+    }
+
+    function setBpm(val) {
+      const prevReady = STATE.restTimer.ready;
+      STATE.bpm = Number(val);
+      document.getElementById('bpmRange').value = String(STATE.bpm);
+      document.getElementById('bpmTxt').textContent = STATE.bpm + ' BPM';
+      document.getElementById('topBpm').textContent = STATE.skinContact ? String(STATE.bpm) : '--';
+      if (STATE.restTimer.active && STATE.skinContact && STATE.bpm < 120) {
+        STATE.restTimer.ready = true;
+        if (!prevReady) {
+          SoundFX.questSuccess();
+          VoiceSystem.speak('Пульс ниже 120. ЦНС готова к новому взрывному подходу.');
+        }
+      }
+      render();
+    }
+
+    function toggleSkinContact() {
+      SoundFX.click();
+      STATE.skinContact = !STATE.skinContact;
+      const btn = document.getElementById('skinBtn');
+      btn.textContent = STATE.skinContact ? '✅ Контакт с кожей: ЕСТЬ' : '🚫 Датчик снят (анти-чит)';
+      btn.classList.toggle('active-pill', STATE.skinContact);
+      document.getElementById('topBpm').textContent = STATE.skinContact ? String(STATE.bpm) : '--';
+      render();
+    }
+
+    function toggleCloud() {
+      SoundFX.click();
+      STATE.cloudConnected = !STATE.cloudConnected;
+      document.getElementById('cloudCtrlBtn').textContent = STATE.cloudConnected
+        ? '☁️ Облако Supabase: Подключено (aleksey@monarch.hockey)'
+        : '📱 Режим: Локальный оффлайн (без облака)';
+      render();
+    }
+
+    function togglePenalty() {
+      if (STATE.immuneLock && !STATE.penalty) {
+        SoundFX.questSuccess();
+        VoiceSystem.speak('Иммун Лок защищает профиль. Штраф отменён.');
+        showToast('🛡️ IMMUNE_LOCK активен! Система не штрафует при усталости.', false);
+        return;
+      }
+      STATE.penalty = !STATE.penalty;
+      if (STATE.penalty) {
+        SoundFX.error();
+        VoiceSystem.speak('Провал дедлайна. Активирована Штрафная зона.');
+        STATE.streak = 0;
+        STATE.xp = Math.max(0, STATE.xp - 250);
+        STATE.tab = 'penalty';
+        showToast('🔒 Штрафная зона 23:59 активирована! Streak обнулён (-250 XP).', true);
+      } else {
+        SoundFX.click();
+        STATE.streak = 1;
+      }
+      render();
+    }
+
+    function goTab(tab) {
+      SoundFX.click();
+      STATE.tab = tab;
+      render();
+    }
+
+    function bumpStat(key) {
+      if (STATE.freePts <= 0) return;
+      SoundFX.statCharge();
+      STATE.freePts -= 1;
+      STATE.stats[key] += 1;
+      awardXp(40, 15);
+      showToast('+' + key + ' увеличен до ' + STATE.stats[key] + '!', false);
+      render();
+    }
+
+    function completeQuest(qid) {
+      const q = STATE.quests.find((x) => x.id === qid);
+      if (!q || q.done) return;
+      const liveBpm = STATE.skinContact ? STATE.bpm : 0;
+      if (q.minBpm > 0 && liveBpm < q.minBpm) {
+        SoundFX.error();
+        VoiceSystem.speak('Анти-чит. Недостаточный пульс для зачёта квеста.');
+        showToast('Анти-чит HRM 600: пульс ' + (STATE.skinContact ? STATE.bpm : '--') + ' BPM (нужно ≥ ' + q.minBpm + ' BPM)', true);
+        return;
+      }
+      q.done = true;
+      SoundFX.questSuccess();
+      awardXp(q.xp, 50);
+      showToast('✅ Квест выполнен: +' + q.xp + ' XP и +50 G!', false);
+      render();
+    }
+
+    function calcRelMultiplier(weightKg) {
+      const ratio = weightKg / STATE.bodyWeightKg;
+      if (ratio >= 2.5) return { ratio, mult: 2.0, tier: '2.5x ELITE' };
+      if (ratio >= 2.0) return { ratio, mult: 1.65, tier: '2.0x MONARCH' };
+      if (ratio >= 1.5) return { ratio, mult: 1.35, tier: '1.5x PRO' };
+      return { ratio, mult: 1.0, tier: 'BASE' };
+    }
+
+    function getAdvisedWeight(ex) {
+      const base = ex.weightKg;
+      if ((STATE.dayZone === 'game_day' || STATE.dayZone === 'red_zone') && ex.lower && ex.loadType === 'heavy_strength') {
+        return {
+          weight: Math.round((base * 0.65) / 2.5) * 2.5,
+          tag: 'ЦНС-АКТИВАЦИЯ (65%)',
+          color: '#fbbf24',
+          note: 'Бережём ноги перед игрой: взрывная скорость без отказа, -2 подхода.',
+        };
+      }
+      if (ex.aiScore != null && ex.aiScore < 80) {
+        return {
+          weight: Math.max(0, base - 5),
+          tag: 'AI-КОРРЕКЦИЯ (-5 кг)',
+          color: '#fb7185',
+          note: ex.aiNote || 'Снизить вес и удержать технику.',
+        };
+      }
+      return {
+        weight: base,
+        tag: ex.aiScore ? 'AI-ОДОБРЕНО (ПРОГРЕССИЯ)' : 'РАБОЧИЙ ПЛАН',
+        color: '#34d399',
+        note: ex.aiNote || 'Можно добавлять +2.5 кг после чистого взрывного подхода.',
+      };
+    }
+
+    function stepWeight(exId, delta) {
+      SoundFX.click();
+      for (const d of STATE.days) {
+        const ex = d.exercises.find((e) => e.id === exId);
+        if (ex) {
+          ex.weightKg = Math.max(0, Math.round((ex.weightKg + delta) * 2) / 2);
+          render();
+          return;
+        }
+      }
+    }
+
+    function saveGymSet(exId) {
+      for (const d of STATE.days) {
+        const ex = d.exercises.find((e) => e.id === exId);
+        if (!ex) continue;
+        const adv = getAdvisedWeight(ex);
+        const rel = calcRelMultiplier(adv.weight);
+        const xpGain = Math.round(45 * rel.mult);
+        SoundFX.statCharge();
+        awardXp(xpGain, 20);
+        const isReady = STATE.skinContact && STATE.bpm < 120;
+        STATE.restTimer = { active: true, ready: isReady };
+        if (isReady) {
+          VoiceSystem.speak('Подход засчитан. Пульс ниже 120, готов к следующему.');
+        } else {
+          VoiceSystem.speak('Подход засчитан. Ждём снижения пульса ниже 120.');
+        }
+        showToast('Подход засчитан (' + adv.weight + ' кг • ' + rel.ratio.toFixed(2) + 'x BW): +' + xpGain + ' XP!', false);
+        render();
+        return;
+      }
+    }
+
+    function openAiModal(exId) {
+      SoundFX.click();
+      const d = STATE.days[STATE.selectedDayIdx];
+      const ex = d.exercises.find((e) => e.id === exId);
+      if (!ex) return;
+      const adv = getAdvisedWeight(ex);
+      const box = document.getElementById('modalBox');
+      box.innerHTML = `
+        <div class="row-between">
+          <span class="mono" style="font-size:10px;color:#00e5ff;font-weight:900;">[AI-ТРЕНЕР ЗАЛА • GEMINI VIDEO]</span>
+          <button onclick="closeModal()" style="background:none;border:none;color:#94a3b8;font-size:15px;cursor:pointer;">✕</button>
+        </div>
+        <div style="font-size:13px;font-weight:800;margin-top:8px;color:#fff;">${ex.name}</div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:2px;">
+          Вес: ${adv.weight} кг (${(adv.weight / STATE.bodyWeightKg).toFixed(2)}x BW) • HRM 600: ${STATE.skinContact ? STATE.bpm : '--'} BPM
+        </div>
+        <div style="margin-top:10px;background:#020617;border:1px dashed rgba(0,229,255,0.45);border-radius:10px;padding:10px;text-align:center;">
+          <div class="mono" style="font-size:11px;color:#67e8f9;">📹 Ролик 120 FPS → приватный bucket exercise-videos</div>
+          <div style="font-size:10px;color:#64748b;margin-top:3px;">Выбери сценарий отклика Edge Function:</div>
+        </div>
+        <button class="action-btn solid mono" onclick="applyAiVerdict('${ex.id}', true)">
+          ⚡ Чистый взрывной подход (95/100 → +2.5 кг)
+        </button>
+        <button class="action-btn crimson mono" onclick="applyAiVerdict('${ex.id}', false)">
+          ⚠️ Поломка техники / Grinding (71/100 → -5 кг)
+        </button>
+      `;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function applyAiVerdict(exId, ok) {
+      for (const d of STATE.days) {
+        const ex = d.exercises.find((e) => e.id === exId);
+        if (!ex) continue;
+        if (ok) {
+          SoundFX.questSuccess();
+          ex.aiScore = 95;
+          ex.weightKg = Math.round((ex.weightKg + 2.5) * 2) / 2;
+          ex.aiNote = 'VBT: взрывной подъём + нейтральная спина → +' + ex.weightKg + ' кг!';
+          VoiceSystem.speak('Чисто и взрывно! Добавляй два с половиной килограмма в следующем подходе.');
+          showToast('AI-вердикт 95/100: вес увеличен до ' + ex.weightKg + ' кг!', false);
+        } else {
+          SoundFX.error();
+          ex.aiScore = 71;
+          ex.aiNote = 'VBT: завал коленей и падение скорости → снизить на 5 кг!';
+          VoiceSystem.speak('Внимание, сбавь пять килограммов, колени по носкам, спина монолит.');
+          showToast('AI-вердикт 71/100: Советник снизил вес на 5 кг для безопасности.', true);
+        }
+        closeModal();
+        render();
+        return;
+      }
+    }
+
+    function openAuthModal() {
+      SoundFX.click();
+      const box = document.getElementById('modalBox');
+      box.innerHTML = `
+        <div class="row-between">
+          <span class="mono" style="font-size:10px;color:#00e5ff;font-weight:900;">[ОБЛАКО SUPABASE & СИНХРОНИЗАЦИЯ]</span>
+          <button onclick="closeModal()" style="background:none;border:none;color:#94a3b8;font-size:15px;cursor:pointer;">✕</button>
+        </div>
+        <div style="margin-top:10px;background:#020617;border:1px solid rgba(0,229,255,0.28);border-radius:10px;padding:10px;">
+          <div class="mono" style="font-size:10px;color:#94a3b8;">ЧТО ЭТО ТАКОЕ?</div>
+          <div style="font-size:11px;color:#cbd5e1;margin-top:4px;line-height:1.4;">
+            Личный облачный сейф приложения (база PostgreSQL + вход по логину + хранилище видео). Не даёт потерять прогресс при смене телефона и проверяет честность тренировок на сервере.
+          </div>
+          <div class="mono" style="font-size:10px;color:#67e8f9;margin-top:8px;">
+            Статус: ${STATE.cloudConnected ? '☁️ aleksey@monarch.hockey' : '📱 Оффлайн-режим'}
+          </div>
+        </div>
+        <button class="action-btn solid mono" onclick="toggleCloud(); closeModal();">
+          ${STATE.cloudConnected ? 'Перейти в Оффлайн-режим' : 'Войти и синхронизировать с облаком'}
+        </button>
+      `;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      SoundFX.click();
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function adjustProfileMetric(field, delta) {
+      SoundFX.click();
+      if (field === 'heightCm') STATE.heightCm = Math.max(140, Math.min(220, STATE.heightCm + delta));
+      if (field === 'bodyWeightKg') STATE.bodyWeightKg = Math.max(40, Math.min(130, Math.round((STATE.bodyWeightKg + delta) * 2) / 2));
+      if (field === 'ageYears') STATE.ageYears = Math.max(12, Math.min(45, STATE.ageYears + delta));
+      if (field === 'hrMax') STATE.hrMax = Math.max(170, Math.min(220, STATE.hrMax + delta));
+      render();
+    }
+
+    function adjustRecord(recId, delta) {
+      SoundFX.statCharge();
+      const rec = STATE.strengthRecords.find((r) => r.id === recId);
+      if (!rec) return;
+      rec.value = Math.max(0, Math.round((rec.value + delta) * 100) / 100);
+      render();
+    }
+
+    function setHandedness(hand) {
+      SoundFX.click();
+      STATE.handedness = hand;
+      VoiceSystem.speak(hand === 'left' ? 'Выбран левый хват клюшки.' : 'Выбран правый хват клюшки.');
+      showToast(hand === 'left' ? '🏒 Хват обновлён: Левый хват' : '🏒 Хват обновлён: Правый хват', false);
+      render();
+    }
+
+    function calcNutritionTargets() {
+      const bw = STATE.bodyWeightKg;
+      return {
+        kcal: Math.round(bw * 48),
+        protein: Math.round(bw * 2.2),
+        carbs: Math.round(bw * 6.3),
+        fat: Math.round(bw * 1.25),
+      };
+    }
+
+    const MEAL_PRESETS = {
+      steak_pasta: {
+        title: 'Говядина 180г + паста 250г + соус песто 25г',
+        grams: 455,
+        kcal: 860,
+        protein: 48,
+        carbs: 98,
+        fat: 26,
+        aiTag: 'Gemini Vision: профицит +420 ккал для массы',
+      },
+      salmon_rice: {
+        title: 'Лосось 170г + картофель 280г + брокколи 150г',
+        grams: 600,
+        kcal: 780,
+        protein: 42,
+        carbs: 78,
+        fat: 28,
+        aiTag: 'Gemini Vision: Омега-3 + восстановление ЦНС',
+      },
+      cottage_night: {
+        title: 'Творог 220г + грецкий орех 25г + мёд 15г',
+        grams: 260,
+        kcal: 510,
+        protein: 40,
+        carbs: 28,
+        fat: 24,
+        aiTag: 'Gemini Vision: казеин на ночь для роста мышц',
+      },
+    };
+
+    function openMealScanModal() {
+      SoundFX.click();
+      const box = document.getElementById('modalBox');
+      box.innerHTML = `
+        <div class="row-between">
+          <span class="mono" style="font-size:10px;color:#00e5ff;font-weight:900;">[AI-СКАНЕР ЕДЫ • GEMINI VISION]</span>
+          <button onclick="closeModal()" style="background:none;border:none;color:#94a3b8;font-size:15px;cursor:pointer;">✕</button>
+        </div>
+        <div style="margin-top:8px;background:#020617;border:1px dashed rgba(0,229,255,0.45);border-radius:10px;padding:10px;text-align:center;">
+          <div class="mono" style="font-size:11px;color:#67e8f9;">📸 Наведи камеру на тарелку</div>
+          <div style="font-size:10px;color:#94a3b8;margin-top:3px;">AI распознает продукты, вес в граммах, калории и БЖУ (для набора массы):</div>
+        </div>
+        <button class="action-btn solid mono" onclick="addScannedMeal('steak_pasta')">
+          🥩 Стейк 180г + Паста 250г (860 ккал • Б48/У98/Ж26)
+        </button>
+        <button class="action-btn purple mono" onclick="addScannedMeal('salmon_rice')">
+          🐟 Лосось 170г + Картофель 280г (780 ккал • Б42/У78/Ж28)
+        </button>
+        <button class="action-btn mono" onclick="addScannedMeal('cottage_night')">
+          🥛 Творог 220г + Орехи + Мёд (510 ккал • Б40/У28/Ж24)
+        </button>
+      `;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function addScannedMeal(presetKey) {
+      const p = MEAL_PRESETS[presetKey];
+      if (!p) return;
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      STATE.meals.unshift({
+        id: 'm-' + Date.now(),
+        time: hh + ':' + mm,
+        ...p,
+      });
+      SoundFX.questSuccess();
+      awardXp(35, 10);
+      VoiceSystem.speak('Тарелка распознана: ' + p.kcal + ' килокалорий, ' + p.protein + ' граммов белка. Записано в баланс массы.');
+      showToast('🍽️ +' + p.kcal + ' ккал (Б:' + p.protein + 'г) записано! +35 XP', false);
+      closeModal();
+      render();
+    }
+
+    function importNotesPlan() {
+      const txt = document.getElementById('notesArea').value.trim();
+      if (!txt) return;
+      const lines = txt.split('\n').map((l) => l.trim()).filter(Boolean);
+      const title = lines[0] || 'Импорт из заметок';
+      const exercises = lines.slice(1).map((line, i) => {
+        const m = line.match(/(.+?)\s+(\d+)[xх×](\d+)/i);
+        return {
+          id: 'imp-' + Date.now() + '-' + i,
+          name: m ? m[1] : line,
+          loadType: /прыж|медбол|взрыв/i.test(line) ? 'explosive' : 'heavy_strength',
+          lower: /присед|выпад|прыж/i.test(line),
+          sets: m ? Number(m[2]) : 3,
+          reps: m ? Number(m[3]) : 8,
+          weightKg: /присед|тяг/i.test(line) ? 100 : 20,
+          aiScore: null,
+          aiNote: null,
+        };
+      });
+      if (exercises.length === 0) {
+        SoundFX.error();
+        showToast('Добавь строки вида: Присед 4x5', true);
+        return;
+      }
+      SoundFX.questSuccess();
+      STATE.days.unshift({ label: 'План #' + (STATE.days.length + 1), name: title, exercises });
+      STATE.selectedDayIdx = 0;
+      STATE.diaryTab = 'gym';
+      VoiceSystem.speak('План тренировок распознан. Добавлено ' + exercises.length + ' упражнений.');
+      showToast('Импортировано упражнений: ' + exercises.length + '!', false);
+      render();
+    }
+
+    function addShot(type, count) {
+      SoundFX.click();
+      STATE.shooting[type] += count;
+      render();
+    }
+
+    function finishShooting() {
+      const sh = STATE.shooting;
+      const total = sh.wristStatic + sh.wristStride + sh.backhand + sh.oneTimer;
+      if (total === 0) {
+        SoundFX.error();
+        showToast('Добавь хотя бы одну серию бросков!', true);
+        return;
+      }
+      const mult = STATE.skinContact && STATE.bpm >= 130 ? 1.2 : 1.0;
+      const xp = Math.round((total * 0.9) * mult);
+      SoundFX.questSuccess();
+      awardXp(xp, 35);
+      STATE.shooting = { wristStatic: 0, wristStride: 0, backhand: 0, oneTimer: 0 };
+      VoiceSystem.speak('Бросковая сессия завершена. Начислен опыт в ловкость и силу.');
+      showToast('🏒 Бросковая (' + total + ' бросков) закрыта: +' + xp + ' XP!', false);
+      render();
+    }
+
+    function togglePortalRun() {
+      const p = STATE.portal;
+      if (!STATE.skinContact) {
+        SoundFX.error();
+        VoiceSystem.speak('Нет контакта ремня с кожей.');
+        showToast('Анти-чит HRM 600: надень датчик на грудь!', true);
+        return;
+      }
+      p.running = !p.running;
+      if (p.running) {
+        SoundFX.statCharge();
+        VoiceSystem.speak('Красный портал открыт. Взрывная хоккейная смена началась.');
+        p.timerHandle = setInterval(() => {
+          if (!STATE.portal.running) return;
+          STATE.portal.secLeft -= 1;
+          const nextBpm = STATE.portal.phase === 'work'
+            ? Math.min(198, Math.max(176, STATE.bpm + Math.round((Math.random() - 0.35) * 6)))
+            : Math.max(126, STATE.bpm - 3);
+          STATE.bpm = nextBpm;
+          document.getElementById('bpmRange').value = String(nextBpm);
+          document.getElementById('bpmTxt').textContent = nextBpm + ' BPM';
+          document.getElementById('topBpm').textContent = String(nextBpm);
+          STATE.portal.samples.push(nextBpm);
+          if (STATE.portal.samples.length > 14) STATE.portal.samples.shift();
+          if (nextBpm > STATE.portal.peakBpm) STATE.portal.peakBpm = nextBpm;
+          if (STATE.portal.secLeft <= 0) {
+            if (STATE.portal.phase === 'work') {
+              STATE.portal.phase = 'bench';
+              STATE.portal.secLeft = 90;
+              SoundFX.click();
+              VoiceSystem.speak('На лавку. Контролируй дыхание и сброс пульса.');
+            } else {
+              triggerPortalShift();
+              STATE.portal.phase = 'work';
+              STATE.portal.secLeft = 45;
+            }
+          }
+          render();
+        }, 1000);
+      } else {
+        clearInterval(p.timerHandle);
+        SoundFX.click();
+      }
+      render();
+    }
+
+    function triggerPortalShift() {
+      if (!STATE.skinContact) {
+        SoundFX.error();
+        showToast('Анти-чит HRM 600: нет контакта датчика с кожей!', true);
+        return;
+      }
+      const peak = Math.max(STATE.bpm, 189);
+      const hrr = 40;
+      const wonShadow = STATE.portal.duelShadow && peak >= STATE.portal.shadowPeak && hrr >= STATE.portal.shadowHrr60;
+      const baseXp = 140;
+      const bonus = wonShadow ? Math.round(baseXp * 0.25) : 0;
+      SoundFX.questSuccess();
+      awardXp(baseXp + bonus, 45);
+      STATE.portal.shiftsDone = Math.min(STATE.portal.targetShifts, STATE.portal.shiftsDone + 1);
+      STATE.portal.peakBpm = peak;
+      STATE.portal.samples.push(peak);
+      if (STATE.portal.samples.length > 14) STATE.portal.samples.shift();
+      VoiceSystem.speak(wonShadow ? 'Тень побеждена! Плюс двадцать пять процентов бонуса опыта!' : 'Взрывная смена верифицирована.');
+      showToast(
+        wonShadow
+          ? '⚡ ТЕНЬ ПОБЕЖДЕНА! Пик ' + peak + ' > ' + STATE.portal.shadowPeak + ' BPM → +' + (baseXp + bonus) + ' XP!'
+          : '⚡ Смена #' + STATE.portal.shiftsDone + ' верифицирована: +' + baseXp + ' XP!',
+        false
+      );
+      render();
+    }
+
+    function clearPenalty() {
+      if (!STATE.skinContact || STATE.bpm < 120) {
+        SoundFX.error();
+        VoiceSystem.speak('Пульс слишком низкий. Набери от ста двадцати ударов в минуту.');
+        showToast('Нужен живой пульс HRM 600 ≥ 120 BPM (сейчас ' + (STATE.skinContact ? STATE.bpm : '--') + ')', true);
+        return;
+      }
+      SoundFX.questSuccess();
+      STATE.penalty = false;
+      STATE.streak = 1;
+      awardXp(90, 20);
+      STATE.tab = 'status';
+      VoiceSystem.speak('Штрафной квест отработан. Ограничения сняты.');
+      showToast('✅ Штрафная отработка сдана! Доступ к системе восстановлен.', false);
+      render();
+    }
+
+    function buildRadarSvg() {
+      const keys = ['EXP', 'STR', 'AGI', 'VIT', 'DIS'];
+      const cx = 100, cy = 86, r = 56;
+      const pts = keys.map((k, i) => {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / 5;
+        const norm = Math.max(0.22, Math.min(1, (STATE.stats[k] - 35) / 55));
+        return {
+          k,
+          x: (cx + Math.cos(a) * r * norm).toFixed(1),
+          y: (cy + Math.sin(a) * r * norm).toFixed(1),
+          lx: (cx + Math.cos(a) * (r + 17)).toFixed(1),
+          ly: (cy + Math.sin(a) * (r + 13) + 3).toFixed(1),
+          ox: (cx + Math.cos(a) * r).toFixed(1),
+          oy: (cy + Math.sin(a) * r).toFixed(1),
+        };
+      });
+      const poly = pts.map((p) => `${p.x},${p.y}`).join(' ');
+      const ring = pts.map((p) => `${p.ox},${p.oy}`).join(' ');
+      const accent = STATE.penalty ? '#ff1744' : '#00e5ff';
+      return `
+        <svg viewBox="0 0 200 172" style="width:100%;height:150px;">
+          <polygon points="${ring}" fill="none" stroke="rgba(0,229,255,0.22)" stroke-width="1"/>
+          ${pts.map((p) => `<line x1="${cx}" y1="${cy}" x2="${p.ox}" y2="${p.oy}" stroke="rgba(0,229,255,0.16)" stroke-width="1"/>`).join('')}
+          <polygon points="${poly}" fill="rgba(0,229,255,0.24)" stroke="${accent}" stroke-width="2.2"/>
+          ${pts.map((p) => `
+            <circle cx="${p.x}" cy="${p.y}" r="3.2" fill="${accent}"/>
+            <text x="${p.lx}" y="${p.ly}" text-anchor="middle" fill="#67e8f9" font-size="9.5" font-family="monospace" font-weight="bold">${p.k} ${STATE.stats[p.k]}</text>
+          `).join('')}
+        </svg>
+      `;
+    }
+
+    function buildPortalChartSvg() {
+      const live = STATE.portal.samples;
+      const shadow = [128, 141, 155, 169, 178, 184, 186, 174, 160, 148, 140, 134, 131, 128];
+      const toPts = (arr) => arr.map((bpm, i) => {
+        const x = 10 + (i / Math.max(1, arr.length - 1)) * 300;
+        const y = 112 - Math.max(0, Math.min(1, (bpm - 95) / 108)) * 96;
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      }).join(' ');
+      return `
+        <svg viewBox="0 0 320 124" style="width:100%;height:118px;background:#020617;border-radius:10px;border:1px solid rgba(255,23,68,0.35);">
+          <line x1="10" y1="36" x2="310" y2="36" stroke="rgba(255,23,68,0.35)" stroke-dasharray="4 4"/>
+          <text x="14" y="32" fill="#fda4af" font-size="8.5" font-family="monospace">85% HRmax (172 BPM)</text>
+          ${STATE.portal.duelShadow ? `<polyline points="${toPts(shadow.slice(0, live.length))}" fill="none" stroke="#c084fc" stroke-width="2" stroke-dasharray="5 3"/>` : ''}
+          <polyline points="${toPts(live)}" fill="none" stroke="#ff1744" stroke-width="2.6"/>
+        </svg>
+      `;
+    }
+
+    function render() {
+      const screen = document.getElementById('phoneScreen');
+      const bottomNav = document.getElementById('bottomNav');
+      screen.classList.toggle('penalty-bg', STATE.penalty);
+      bottomNav.classList.toggle('penalty', STATE.penalty);
+
+      document.getElementById('topCloudBtn').textContent = STATE.cloudConnected ? '☁️' : '📱';
+      document.getElementById('topSoundBtn').textContent = SoundFX.enabled ? '🔊' : '🔇';
+
+      ['status', 'diary', 'portal', 'profile', 'penalty'].forEach((k) => {
+        const btn = document.getElementById('t-' + k);
+        btn.className = 'nav-btn';
+        if (STATE.tab === k) {
+          btn.classList.add(k === 'portal' || k === 'penalty' || STATE.penalty ? 'active-red' : 'active-cyan');
+        }
+      });
+
+      const root = document.getElementById('viewRoot');
+      const accent = STATE.penalty ? '#ff1744' : '#00e5ff';
+
+      if (STATE.tab === 'status') {
+        const xpPct = Math.min(100, Math.round((STATE.xp / STATE.xpToNext) * 100));
+        root.innerHTML = `
+          <div class="holo-box ${STATE.penalty ? 'red' : ''}">
+            <div class="row-between">
+              <span class="mono" style="font-size:10px;color:${accent};font-weight:900;">[ОКНО СТАТУСА ИГРОКА]</span>
+              <span class="gold-pill mono">${STATE.gold} G</span>
+            </div>
+            <div class="arch-badge mono">ХОККЕЙ • LW • ТЕНЕВОЙ АССАСИН</div>
+            <div class="row-between" style="margin-top:8px;">
+              <div>
+                <div style="font-size:18px;font-weight:900;color:#fff;">АЛЕКСЕЙ</div>
+                <div style="font-size:11px;color:#94a3b8;">${STATE.ageYears} лет • ${STATE.heightCm} см / ${STATE.bodyWeightKg} кг</div>
+                <div style="font-size:11px;color:#fcd34d;margin-top:2px;">🔥 Серия: ${STATE.penalty ? 0 : STATE.streak} дн. • S-Rank Цель</div>
+              </div>
+              <div style="text-align:right;">
+                <div class="mono" style="font-size:22px;font-weight:900;color:${accent};">LV.${STATE.level}</div>
+                <span class="badge mono" style="font-size:9px;">D-RANK • ${scorePct()}</span>
+              </div>
+            </div>
+            <div style="margin-top:10px;">
+              <div class="row-between mono" style="font-size:10px;color:#cbd5e1;">
+                <span>ОПЫТ УРОВНЯ</span><span>${STATE.xp} / ${STATE.xpToNext} XP</span>
+              </div>
+              <div class="xp-track"><div class="xp-fill" style="width:${xpPct}%;"></div></div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="row-between">
+              <span class="mono" style="font-size:10px;color:#00e5ff;font-weight:800;">УТРЕННИЙ СКАН (INSTINCT 3)</span>
+              <span class="mono" style="font-size:10px;color:${STATE.immuneLock ? '#38bdf8' : STATE.dayZone === 'game_day' ? '#fbbf24' : '#34d399'};font-weight:800;">
+                ${STATE.immuneLock ? '🛡️ IMMUNE_LOCK' : STATE.dayZone === 'game_day' ? '🟡 ДЕНЬ ИГРЫ' : '🟢 ЗЕЛЁНАЯ ЗОНА'}
+              </span>
+            </div>
+            <div class="tel-grid">
+              <div class="tel-cell"><div style="font-size:9px;color:#94a3b8;">RHR покой</div><div class="mono" style="font-size:12px;font-weight:900;">${STATE.immuneLock ? 58 : 52} BPM</div></div>
+              <div class="tel-cell"><div style="font-size:9px;color:#94a3b8;">ВСР SDNN</div><div class="mono" style="font-size:12px;font-weight:900;color:#00e5ff;">${STATE.immuneLock ? 44 : 82} мс</div></div>
+              <div class="tel-cell"><div style="font-size:9px;color:#94a3b8;">Sleep / BB</div><div class="mono" style="font-size:12px;font-weight:900;color:#c084fc;">${STATE.immuneLock ? '54 / 42%' : '87 / 91%'}</div></div>
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="row-between">
+              <span class="mono" style="font-size:10px;color:#00e5ff;font-weight:800;">РАДАР ХАРАКТЕРИСТИК</span>
+              <span class="mono" style="font-size:10px;color:#fcd34d;font-weight:800;">Очки: +${STATE.freePts}</span>
+            </div>
+            ${buildRadarSvg()}
+            ${[
+              ['EXP', 'Взрыв первых шагов (30%)'],
+              ['STR', 'Макс. сила + Бросок (25%)'],
+              ['AGI', 'Руки и манёвр (20%)'],
+              ['VIT', 'Восстановление в смене (15%)'],
+              ['DIS', 'Холодный разум / Воля (10%)'],
+            ].map(([k, desc]) => `
+              <div class="stat-row">
+                <div><b class="mono" style="color:#00e5ff;font-size:11px;">${k}</b> <span style="font-size:11px;">${desc}</span></div>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <b class="mono" style="font-size:13px;">${STATE.stats[k]}</b>
+                  ${STATE.freePts > 0 ? `<button class="plus-btn" onclick="bumpStat('${k}')">+</button>` : ''}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="glass-card">
+            <div class="row-between" style="margin-bottom:6px;">
+              <span class="mono" style="font-size:10px;color:#00e5ff;font-weight:800;">ЕЖЕДНЕВНЫЕ КВЕСТЫ (23:59 MSK)</span>
+            </div>
+            ${STATE.quests.map((q) => `
+              <div class="stat-row" style="opacity:${q.done ? '0.6' : '1'};cursor:pointer;" onclick="completeQuest('${q.id}')">
+                <div style="flex:1;padding-right:6px;">
+                  <div style="font-size:11px;font-weight:700;${q.done ? 'text-decoration:line-through;color:#94a3b8;' : 'color:#fff;'}">${q.done ? '✓' : '○'} ${q.title}</div>
+                  <div style="font-size:9.5px;color:#94a3b8;">${q.sub}</div>
+                </div>
+                <span class="mono" style="font-size:10px;color:#d8b4fe;font-weight:800;">+${q.xp} XP</span>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        return;
+      }
+
+      if (STATE.tab === 'diary') {
+        const subHeader = `
+          <div class="holo-box">
+            <div class="row-between">
+              <span class="mono" style="font-size:10px;color:#00e5ff;font-weight:900;">[УМНЫЙ ДНЕВНИК • AI-КОНТРОЛЬ]</span>
+              <span class="mono" style="font-size:10px;color:#67e8f9;font-weight:800;">♥ ${STATE.skinContact ? STATE.bpm : '--'} BPM</span>
+            </div>
+            <div class="seg-bar">
+              <button class="seg-btn ${STATE.diaryTab === 'gym' ? 'active' : ''}" onclick="STATE.diaryTab='gym';SoundFX.click();render()">🏋️ Зал (AI)</button>
+              <button class="seg-btn ${STATE.diaryTab === 'shooting' ? 'active' : ''}" onclick="STATE.diaryTab='shooting';SoundFX.click();render()">🏒 Броски</button>
+              <button class="seg-btn ${STATE.diaryTab === 'plan' ? 'active' : ''}" onclick="STATE.diaryTab='plan';SoundFX.click();render()">📝 План</button>
+            </div>
+          </div>
+        `;
+
+        if (STATE.diaryTab === 'gym') {
+          const day = STATE.days[STATE.selectedDayIdx];
+          root.innerHTML = subHeader + `
+            <div class="small-btn-row" style="margin-bottom:10px;">
+              ${STATE.days.map((d, idx) => `
+                <button class="small-btn mono ${idx === STATE.selectedDayIdx ? 'active-pill' : ''}" onclick="STATE.selectedDayIdx=${idx};SoundFX.click();render()">${d.label}</button>
+              `).join('')}
+            </div>
+
+            ${STATE.restTimer.active ? `
+              <div class="glass-card" style="border-color:${STATE.restTimer.ready ? '#34d399' : '#00e5ff'};">
+                <div class="row-between">
+                  <span class="mono" style="font-size:10px;font-weight:900;color:${STATE.restTimer.ready ? '#34d399' : '#67e8f9'};">
+                    ${STATE.restTimer.ready ? '✅ ПУЛЬС < 120 BPM — ЦНС ГОТОВА!' : '⏱️ УМНЫЙ ОТДЫХ (ЖДЁМ ПУЛЬС < 120)'}
+                  </span>
+                  <button onclick="STATE.restTimer.active=false;SoundFX.click();render()" class="small-btn" style="flex:0;padding:2px 8px;">✕</button>
+                </div>
+                <div style="font-size:11px;color:#cbd5e1;margin-top:4px;">Текущий пульс HRM 600: <b>${STATE.skinContact ? STATE.bpm : '--'} BPM</b></div>
+              </div>
+            ` : ''}
+
+            ${day.exercises.map((ex) => {
+              const adv = getAdvisedWeight(ex);
+              const rel = calcRelMultiplier(adv.weight);
+              return `
+                <div class="glass-card">
+                  <div class="row-between">
+                    <span class="mono" style="font-size:9.5px;color:${adv.color};font-weight:900;">${adv.tag}</span>
+                    ${ex.weightKg > 0 ? `<span class="mono" style="font-size:9.5px;color:#fcd34d;font-weight:800;">${rel.ratio.toFixed(2)}x BW • ×${rel.mult}</span>` : ''}
+                  </div>
+                  <div style="font-size:13px;font-weight:800;color:#fff;margin-top:4px;">${ex.name}</div>
+                  <div style="font-size:10.5px;color:#94a3b8;margin-top:2px;">${adv.note}</div>
+
+                  <div class="row-between" style="margin-top:10px;">
+                    <div class="stepper mono">
+                      <button class="step-btn" onclick="stepWeight('${ex.id}', -2.5)">-2.5</button>
+                      <span style="font-size:11px;font-weight:800;">${adv.weight} кг</span>
+                      <button class="step-btn" onclick="stepWeight('${ex.id}', 2.5)">+2.5</button>
+                    </div>
+                    <span class="mono" style="font-size:11px;color:#cbd5e1;">${ex.sets} × ${ex.reps}</span>
+                  </div>
+
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+                    <button class="action-btn solid mono" onclick="saveGymSet('${ex.id}')">✓ ПОДХОД (+XP)</button>
+                    <button class="action-btn purple mono" onclick="openAiModal('${ex.id}')">📹 AI-ВИДЕО</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          `;
+        } else if (STATE.diaryTab === 'shooting') {
+          const sh = STATE.shooting;
+          const total = sh.wristStatic + sh.wristStride + sh.backhand + sh.oneTimer;
+          root.innerHTML = subHeader + `
+            <div class="glass-card">
+              <div class="row-between">
+                <span class="mono" style="font-size:10px;color:#00e5ff;font-weight:900;">🏒 БРОСКОВАЯ ЗОНА (ВНЕ ЛЬДА)</span>
+                <span class="mono" style="font-size:13px;font-weight:900;color:#fcd34d;">${total} бросков</span>
+              </div>
+              <div style="font-size:10.5px;color:#94a3b8;margin-top:4px;">
+                Начисляется опыт в AGI (кисти/точность) и STR (мощь). Бонус ×1.2 при ЧСС ≥130 BPM.
+              </div>
+              ${[
+                ['wristStatic', 'Кистевой с места'],
+                ['wristStride', 'С хода / из-под защитника'],
+                ['backhand', 'С неудобной руки'],
+                ['oneTimer', 'В касание (One-timer)'],
+              ].map(([k, title]) => `
+                <div class="stat-row">
+                  <div>
+                    <div style="font-size:11.5px;font-weight:700;">${title}</div>
+                    <div class="mono" style="font-size:10px;color:#67e8f9;">Выполнено: ${sh[k]}</div>
+                  </div>
+                  <div style="display:flex;gap:5px;">
+                    <button class="small-btn mono" style="min-width:34px;padding:4px;" onclick="addShot('${k}', 5)">+5</button>
+                    <button class="small-btn mono" style="min-width:38px;padding:4px;" onclick="addShot('${k}', 15)">+15</button>
+                  </div>
+                </div>
+              `).join('')}
+              <button class="action-btn solid mono" onclick="finishShooting()">ЗАКРЫТЬ БРОСКОВУЮ (+AGI / STR XP)</button>
+            </div>
+          `;
+        } else {
+          root.innerHTML = subHeader + `
+            <div class="glass-card">
+              <span class="mono" style="font-size:10px;color:#00e5ff;font-weight:900;">📝 ВСТАВКА ПРОГРАММЫ ИЗ ЗАМЕТОК</span>
+              <div style="font-size:10.5px;color:#94a3b8;margin-top:4px;">Вставь обычный текст плана — парсер создаст рабочий день в Дневнике:</div>
+              <textarea id="notesArea" class="notes-input mono">${STATE.notesDraft}</textarea>
+              <button class="action-btn solid mono" onclick="importNotesPlan()">РАСПОЗНАТЬ И ДОБАВИТЬ В ПЛАН</button>
+            </div>
+          `;
+        }
+        return;
+      }
+
+      if (STATE.tab === 'portal') {
+        const p = STATE.portal;
+        root.innerHTML = `
+          <div class="holo-box red">
+            <div class="row-between">
+              <span class="mono" style="font-size:10px;color:#ff5277;font-weight:900;">[КРАСНЫЙ ПОРТАЛ • ХОККЕЙНАЯ СМЕНА]</span>
+              <span class="mono" style="font-size:11px;color:#fff;font-weight:900;">Смен: ${p.shiftsDone}/${p.targetShifts}</span>
+            </div>
+            <div style="font-size:10.5px;color:#fecdd3;margin-top:4px;line-height:1.35;">
+              Режим анаэробного хоккейного теста: 45 с взрыва ≥85% HRmax + 90 с сброса на лавке с HRM 600.
+            </div>
+            <div class="small-btn-row" style="margin-top:8px;">
+              ${['45/90', '25/60', 'Ручная'].map((pr) => `
+                <button class="small-btn mono ${p.preset === pr ? 'active-pill' : ''}" onclick="STATE.portal.preset='${pr}';SoundFX.click();render()">${pr}</button>
+              `).join('')}
+            </div>
+            <div class="tel-grid" style="margin-top:8px;">
+              <div class="tel-cell" style="border-color:rgba(255,23,68,0.4);">
+                <div style="font-size:9px;color:#fda4af;">Фаза</div>
+                <div class="mono" style="font-size:12px;font-weight:900;color:#fff;">${p.running ? (p.phase === 'work' ? '🔥 ВЗРЫВ' : '❄️ ЛАВКА') : 'ГОТОВ'}</div>
+              </div>
+              <div class="tel-cell" style="border-color:rgba(255,23,68,0.4);">
+                <div style="font-size:9px;color:#fda4af;">Таймер</div>
+                <div class="mono" style="font-size:13px;font-weight:900;color:#ff5277;">${p.secLeft} с</div>
+              </div>
+              <div class="tel-cell" style="border-color:rgba(255,23,68,0.4);">
+                <div style="font-size:9px;color:#fda4af;">Пик / HRR60</div>
+                <div class="mono" style="font-size:12px;font-weight:900;color:#67e8f9;">${p.peakBpm} / -${p.hrr60}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="glass-card" style="border-color:rgba(192,132,252,0.5);">
+            <div class="row-between">
+              <div>
+                <div class="mono" style="font-size:10px;color:#d8b4fe;font-weight:900;">👥 ТЕНЕВОЙ СПАРИНГ (+25% XP)</div>
+                <div style="font-size:10px;color:#94a3b8;">Тень #1: Пик ${p.shadowPeak} BPM • HRR60 -${p.shadowHrr60}</div>
+              </div>
+              <button class="small-btn mono ${p.duelShadow ? 'active-pill' : ''}" style="flex:0;padding:6px 10px;" onclick="STATE.portal.duelShadow=!STATE.portal.duelShadow;SoundFX.click();render()">
+                ${p.duelShadow ? 'ДУЭЛЬ: ВКЛ' : 'ВЫКЛ'}
+              </button>
+            </div>
+            <div style="margin-top:8px;">${buildPortalChartSvg()}</div>
+            <div class="mono" style="font-size:9.5px;color:#cbd5e1;margin-top:6px;">
+              <span style="color:#ff1744;">━ Живой HRM 600</span> &nbsp; <span style="color:#c084fc;">╍ Призрачная кривая Тени</span>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px;">
+              <button class="action-btn solid mono" onclick="togglePortalRun()">${p.running ? '⏹ СТОП СМЕНЫ' : '▶ СТАРТ ЖИВОГО ТАЙМЕРА'}</button>
+              <button class="action-btn crimson mono" onclick="triggerPortalShift()">⚡ ЗАЧЁТ СМЕНЫ (+XP)</button>
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      if (STATE.tab === 'profile') {
+        const bmi = (STATE.bodyWeightKg / Math.pow(STATE.heightCm / 100, 2)).toFixed(1);
+        const handLabel = STATE.handedness === 'left' ? 'Левый хват' : 'Правый хват';
+        const targets = calcNutritionTargets();
+        const totals = STATE.meals.reduce(
+          (acc, m) => ({
+            kcal: acc.kcal + m.kcal,
+            protein: acc.protein + m.protein,
+            carbs: acc.carbs + m.carbs,
+            fat: acc.fat + m.fat,
+          }),
+          { kcal: 0, protein: 0, carbs: 0, fat: 0 }
+        );
+        const kcalPct = Math.min(100, Math.round((totals.kcal / targets.kcal) * 100));
+        const kcalLeft = Math.max(0, targets.kcal - totals.kcal);
+
+        const profileHeader = `
+          <div class="holo-box">
+            <div class="row-between">
+              <span class="mono" style="font-size:10px;color:#00e5ff;font-weight:900;">[ДОСЬЕ ИГРОКА • АНТРОПОМЕТРИЯ]</span>
+              <span class="badge mono">#LW • ${STATE.ageYears} ЛЕТ</span>
+            </div>
+            <div style="font-size:17px;font-weight:900;color:#fff;margin-top:5px;">АЛЕКСЕЙ • ТЕНЕВОЙ АССАСИН</div>
+            <div style="font-size:11px;color:#94a3b8;margin-top:2px;">
+              ${handLabel} • ИМТ: <b style="color:#67e8f9;">${bmi}</b> • HRmax: <b style="color:#ff5277;">${STATE.hrMax} BPM</b>
+            </div>
+            <div class="seg-bar" style="grid-template-columns:repeat(2,1fr);margin-top:9px;">
+              <button class="seg-btn ${STATE.profileSubTab === 'dossier' ? 'active' : ''}" onclick="STATE.profileSubTab='dossier';SoundFX.click();render()">🏋️ Параметры и Сила</button>
+              <button class="seg-btn ${STATE.profileSubTab === 'nutrition' ? 'active' : ''}" onclick="STATE.profileSubTab='nutrition';SoundFX.click();render()">🍽️ AI-Питание (Масса)</button>
+            </div>
+          </div>
+        `;
+
+        if (STATE.profileSubTab === 'nutrition') {
+          root.innerHTML = profileHeader + `
+            <div class="glass-card" style="border-color:rgba(52,211,153,0.45);">
+              <div class="row-between">
+                <span class="mono" style="font-size:10px;color:#34d399;font-weight:900;">ЦЕЛЬ НАБОРА МАССЫ (+0.4 КГ/НЕД)</span>
+                <span class="mono" style="font-size:10px;color:#fcd34d;font-weight:900;">${totals.kcal} / ${targets.kcal} ккал</span>
+              </div>
+              <div class="xp-track" style="height:10px;margin-top:6px;">
+                <div class="xp-fill" style="width:${kcalPct}%;background:linear-gradient(90deg,#10b981,#00e5ff);"></div>
+              </div>
+              <div style="font-size:10.5px;color:#cbd5e1;margin-top:6px;">
+                ${kcalLeft > 0
+                  ? `Осталось добрать <b style="color:#fcd34d;">+${kcalLeft} ккал</b> (вечером лучше творог + сложные углеводы).`
+                  : '✅ Дневной профицит для роста мышц выполнен!'}
+              </div>
+
+              <div class="tel-grid">
+                <div class="tel-cell">
+                  <div style="font-size:9px;color:#94a3b8;">БЕЛКИ</div>
+                  <div class="mono" style="font-size:11.5px;font-weight:900;color:#67e8f9;">${totals.protein}/${targets.protein}г</div>
+                </div>
+                <div class="tel-cell">
+                  <div style="font-size:9px;color:#94a3b8;">УГЛЕВОДЫ</div>
+                  <div class="mono" style="font-size:11.5px;font-weight:900;color:#fcd34d;">${totals.carbs}/${targets.carbs}г</div>
+                </div>
+                <div class="tel-cell">
+                  <div style="font-size:9px;color:#94a3b8;">ЖИРЫ</div>
+                  <div class="mono" style="font-size:11.5px;font-weight:900;color:#c084fc;">${totals.fat}/${targets.fat}г</div>
+                </div>
+              </div>
+
+              <button class="action-btn solid mono" onclick="openMealScanModal()">
+                📸 СФОТКАТЬ ЕДУ (AI-РАСЧЁТ ГРАММОВ И БЖУ)
+              </button>
+            </div>
+
+            <div class="glass-card">
+              <div class="mono" style="font-size:10px;color:#00e5ff;font-weight:900;margin-bottom:4px;">ДНЕВНИК РАЦИОНА ЗА СЕГОДНЯ</div>
+              ${STATE.meals.map((m) => `
+                <div class="stat-row" style="align-items:flex-start;">
+                  <div style="flex:1;padding-right:6px;">
+                    <div style="font-size:11px;font-weight:700;color:#fff;">[${m.time}] ${m.title}</div>
+                    <div class="mono" style="font-size:9.5px;color:#34d399;margin-top:2px;">${m.grams} г • ${m.aiTag}</div>
+                  </div>
+                  <div style="text-align:right;" class="mono">
+                    <div style="font-size:11px;font-weight:900;color:#fcd34d;">${m.kcal} ккал</div>
+                    <div style="font-size:9px;color:#94a3b8;">Б${m.protein} У${m.carbs} Ж${m.fat}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `;
+          return;
+        }
+
+        root.innerHTML = profileHeader + `
+          <div class="glass-card">
+            <div class="mono" style="font-size:10px;color:#00e5ff;font-weight:900;">🏒 ХВАТ КЛЮШКИ И АНТРОПОМЕТРИЯ</div>
+            <div class="small-btn-row" style="margin-top:8px;">
+              <button class="small-btn mono ${STATE.handedness === 'left' ? 'active-pill' : ''}" onclick="setHandedness('left')">
+                🏒 Левый хват (L)
+              </button>
+              <button class="small-btn mono ${STATE.handedness === 'right' ? 'active-pill' : ''}" onclick="setHandedness('right')">
+                🏒 Правый хват (R)
+              </button>
+            </div>
+
+            <div class="tel-grid-2">
+              <div class="tel-cell">
+                <div style="font-size:9.5px;color:#94a3b8;">РОСТ (см)</div>
+                <div class="stepper mono" style="margin-top:5px;">
+                  <button class="step-btn" onclick="adjustProfileMetric('heightCm', -1)">-</button>
+                  <b style="font-size:13px;color:#fff;">${STATE.heightCm}</b>
+                  <button class="step-btn" onclick="adjustProfileMetric('heightCm', 1)">+</button>
+                </div>
+              </div>
+              <div class="tel-cell">
+                <div style="font-size:9.5px;color:#94a3b8;">ВЕС ТЕЛА (кг)</div>
+                <div class="stepper mono" style="margin-top:5px;">
+                  <button class="step-btn" onclick="adjustProfileMetric('bodyWeightKg', -0.5)">-</button>
+                  <b style="font-size:13px;color:#fcd34d;">${STATE.bodyWeightKg}</b>
+                  <button class="step-btn" onclick="adjustProfileMetric('bodyWeightKg', 0.5)">+</button>
+                </div>
+              </div>
+            </div>
+            <div style="font-size:9.5px;color:#67e8f9;margin-top:7px;">
+              ⚡ Изменение веса автоматически обновляет норму калорий (AI-Питание) и бонус x BW в Зале.
+            </div>
+          </div>
+
+          <div class="glass-card">
+            <div class="row-between" style="margin-bottom:4px;">
+              <span class="mono" style="font-size:10px;color:#00e5ff;font-weight:900;">🏋️ СИЛОВЫЕ ПОКАЗАТЕЛИ И РЕКОРДЫ</span>
+              <span class="mono" style="font-size:9.5px;color:#fcd34d;">16 ЛЕТ • БЕЗ 1ПМ</span>
+            </div>
+            ${STATE.strengthRecords.map((r) => {
+              const bwBadge = r.bw
+                ? ` • <b style="color:#34d399;">${(r.value / STATE.bodyWeightKg).toFixed(2)}x BW</b>`
+                : '';
+              return `
+                <div class="stat-row">
+                  <div style="flex:1;padding-right:6px;">
+                    <div style="font-size:11px;font-weight:700;color:#fff;">${r.title}</div>
+                    <div class="mono" style="font-size:10px;color:#94a3b8;">Результат: <b style="color:#67e8f9;">${r.value} ${r.unit}</b>${bwBadge}</div>
+                  </div>
+                  <div class="stepper mono">
+                    <button class="step-btn" onclick="adjustRecord('${r.id}', ${-r.step})">-</button>
+                    <button class="step-btn" onclick="adjustRecord('${r.id}', ${r.step})">+</button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="glass-card">
+            <div class="mono" style="font-size:10px;color:#00e5ff;font-weight:900;">📡 ПОДКЛЮЧЁННОЕ ОБОРУДОВАНИЕ</div>
+            <div style="font-size:11px;color:#cbd5e1;margin-top:5px;line-height:1.45;">
+              • Нагрудный ремень: <b>Garmin HRM 600</b> (BLE 0x180D + память 18 ч)<br/>
+              • Часы восстановления: <b>Garmin Instinct 3 AMOLED</b><br/>
+              • Облако: <b>Supabase PostgreSQL</b> (${STATE.cloudConnected ? 'активно' : 'оффлайн'})
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const isLocked = STATE.penalty;
+      root.innerHTML = `
+        <div class="holo-box ${isLocked ? 'red' : ''}">
+          <div class="row-between">
+            <span class="mono" style="font-size:10px;color:${isLocked ? '#ff1744' : '#00e5ff'};font-weight:900;">
+              ${isLocked ? '[ШТРАФНАЯ ЗОНА АКТИВИРОВАНА]' : '[ДИСЦИПЛИНАРНЫЙ КОНТУР]'}
+            </span>
+            <span class="mono" style="font-size:10px;color:#94a3b8;">HRM: ${STATE.skinContact ? STATE.bpm : '--'} BPM</span>
+          </div>
+          <div style="font-size:15px;font-weight:900;color:#fff;margin-top:6px;">
+            ${isLocked ? 'ПРОВАЛ ДЕДЛАЙНА 23:59' : 'НАРУШЕНИЙ РЕЖИМА НЕТ'}
+          </div>
+          <div style="font-size:11px;color:#cbd5e1;margin-top:4px;">
+            ${isLocked
+              ? 'Streak обнулён, списано -250 XP. Отработка: 20 мин дриблинга + планка при ЧСС ≥ 120 BPM (ноги не грузим).'
+              : 'Ночной крон pg_cron в 23:59 МСК проверяет закрытие квестов и защищает дни с IMMUNE_LOCK.'}
+          </div>
+          ${isLocked
+            ? `<button class="action-btn crimson mono" onclick="clearPenalty()">СДАТЬ ОТРАБОТКУ (${STATE.skinContact ? STATE.bpm : '--'} / 120 BPM)</button>`
+            : `<button class="action-btn crimson mono" onclick="togglePenalty()">⚠️ ТЕСТ ПРОПУСКА ДЕДЛАЙНА 23:59</button>`
+          }
+        </div>
+
+        <div class="glass-card">
+          <div class="mono" style="font-size:10px;color:#00e5ff;font-weight:900;">🔒 ПЕРЕХВАТ ЧЕРЕЗ iOS SHORTCUTS</div>
+          <div style="font-size:10.5px;color:#94a3b8;margin-top:4px;">
+            При открытии TikTok / YouTube / игр iPhone проверяет Edge Function <code>check-penalty</code>:
+          </div>
+          <pre class="mono" style="margin-top:8px;background:#020617;border:1px solid rgba(0,229,255,0.28);border-radius:8px;padding:8px;font-size:9.5px;color:#67e8f9;overflow-x:auto;">GET /functions/v1/check-penalty?token=${STATE.shortcutToken}
+→ {
+  "penalty_active": ${isLocked},
+  "streak_days": ${isLocked ? 0 : STATE.streak},
+  "redirect_url": "monarch://penalty"
+}</pre>
+        </div>
+      `;
+    }
+
+    render();
+  </script>
+</body>
+</html>
